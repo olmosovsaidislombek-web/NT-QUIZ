@@ -23,7 +23,6 @@ function closeModal(){$("quizModal").classList.add("hidden")}
 function bindQuizControls(){$("closeQuiz").addEventListener("click",closeModal);$("nextQuestion").addEventListener("click",()=>{if(!answered)return;if(current<activeQuestions.length-1){current++;renderQuestion()}else{showToast(translations[lang].result+" "+score+" XP");closeModal()}})}
 $("closeQuiz").addEventListener("click",closeModal);
 $("categoryGrid").addEventListener("click",e=>{const card=e.target.closest("[data-category]");if(card)startQuiz(card.dataset.category)});
-$("proBtn").addEventListener("click",()=>showToast(translations[lang].proSoon));
 $("profileBtn").addEventListener("click",()=>{window.location.href="profile.html"});
 $("year").textContent=new Date().getFullYear();
 if(window.Telegram?.WebApp){window.Telegram.WebApp.ready();window.Telegram.WebApp.expand()}
