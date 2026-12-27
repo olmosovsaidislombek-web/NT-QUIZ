@@ -63,16 +63,16 @@
           <li>Shaxsiy o‘quv rivojlanish tarixi</li>
           <li>Qo‘shimcha mashq imkoniyatlari</li>
         </ul>
-        <button class="btn btn-primary" type="button" disabled>Tez orada mavjud bo‘ladi</button>
+        <button class="btn btn-primary" id="notifyBtn" type="button">PRO haqida ma’lumot</button>
       </article>
     </section>
     <p class="notice"><strong>Eslatma:</strong> PRO obunasi narxi 1 yil uchun 29 000 so‘m etib belgilandi. Obuna va to‘lovlar hali ishga tushmagan; bu hozircha narx ko‘rsatilgan tanishtiruv sahifasi. To‘lov tizimi xavfsiz server va to‘lov provayderi ulangandan keyin faollashtiriladi. Xaridni ota-ona yoki vasiy bilan birga amalga oshiring.</p>
   </main>
   <script>
-    document.getElementById("notifyBtn").addEventListener("click",function(){
-      this.textContent="Hozircha ro‘yxatga olish yoqilmagan";
-      this.disabled=true;
-    });
+    const notifyButton=document.getElementById("notifyBtn");
+    if(notifyButton){notifyButton.addEventListener("click",function(){
+      alert("NT QUIZ PRO: 29 000 so‘m / 1 yil. To‘lov tizimi hali ulanmagan, shu sababli obunani hozircha xarid qilib bo‘lmaydi.");
+    });}
   </script>
 </body>
 </html>
