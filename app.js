@@ -24,6 +24,6 @@ function bindQuizControls(){$("closeQuiz").addEventListener("click",closeModal);
 $("closeQuiz").addEventListener("click",closeModal);
 $("categoryGrid").addEventListener("click",e=>{const card=e.target.closest("[data-category]");if(card)startQuiz(card.dataset.category)});
 $("proBtn").addEventListener("click",()=>showToast(translations[lang].proSoon));
-$("profileBtn").addEventListener("click",()=>showToast(translations[lang].profile));
+$("profileBtn").addEventListener("click",()=>{window.location.href="profile.html"});
 $("year").textContent=new Date().getFullYear();
 if(window.Telegram?.WebApp){window.Telegram.WebApp.ready();window.Telegram.WebApp.expand()}
