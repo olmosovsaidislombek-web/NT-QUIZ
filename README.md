@@ -1,27 +1,39 @@
 # NT QUIZ
 
-A responsive multilingual quiz platform starter in Uzbek, English and Russian.
+**NT QUIZ** — o‘zbek, ingliz va rus tillaridagi bilim sinash platformasi.
 
-## Included
-- Light blue-and-white responsive interface
-- Language selector (UZ / EN / RU)
-- Interactive sample quizzes: general knowledge, science, mathematics and English
-- Score feedback and a sample leaderboard
-- NT QUIZ PRO information section
-- Telegram Mini App SDK initialization when opened inside Telegram
+## Source — loyiha manba kodlari
 
-## Run locally
-Open `index.html` in a browser. No build step is required.
+Quyidagi fayllar repozitoriyaning asosiy kodlari hisoblanadi:
 
-## Publish with GitHub Pages
-1. Open the repository **Settings**.
-2. Select **Pages** from the left menu.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch **main** and folder **/(root)**, then save.
-5. After GitHub Pages finishes deploying, the website address will appear in the Pages section.
+| Fayl | Vazifasi |
+|---|---|
+| `index.html` | Sayt sahifasi, menyu va barcha bo‘limlar tuzilishi |
+| `style.css` | Oq-ko‘k dizayn, mobil moslashuv va test oynasi ko‘rinishi |
+| `app.js` | Uch tilli matnlar, test savollari, javoblarni tekshirish va XP hisoblash |
+
+GitHub’da kodlarni ko‘rish uchun repozitoriyaning **Code** bo‘limida shu fayllardan birini bosing.
+
+## Imkoniyatlar
+- O‘zbek, English va Русский tillari.
+- Umumiy bilim, fan va texnologiya, matematika hamda ingliz tili testlari.
+- Javoblarni tekshirish va XP natijasi.
+- Telefon va kompyuterga mos dizayn.
+- NT QUIZ PRO tanishtiruv bo‘limi.
+- Telegram Mini App SDK boshlang‘ich ulanishi.
+
+## Ishga tushirish
+`index.html` faylini brauzerda oching. Alohida build jarayoni talab qilinmaydi.
+
+## GitHub Pages orqali internetga chiqarish
+1. Repozitoriyada **Settings** bo‘limini oching.
+2. Chap menyudan **Pages** ni tanlang.
+3. **Deploy from a branch** ni belgilang.
+4. Branch: `main`, papka: `/(root)` ni tanlab **Save** bosing.
+5. Sayt manzili shu Pages sahifasida paydo bo‘ladi.
 
 ## Telegram Mini App
-Publish the site first, then create/configure a bot with Telegram's BotFather and set the public HTTPS website URL as its Mini App URL.
+Avval saytni HTTPS manzilda joylang. Keyin Telegram BotFather orqali bot yarating va Mini App URL sifatida shu sayt manzilini kiriting.
 
-## Important production notes
-This repository is the front-end starter. User accounts, persistent scores, a real global leaderboard, admin tools and paid PRO access need a secure backend. Real payments must be integrated through a supported payment provider; never place provider secrets in browser JavaScript.
+## Hozircha demo holatida
+Haqiqiy foydalanuvchi akkauntlari, ma’lumotlarni serverda saqlash, jonli reyting va PRO obuna to‘lovlari uchun xavfsiz backend hamda to‘lov provayderi integratsiyasi kerak. Maxfiy kalitlarni hech qachon brauzer JavaScript kodiga joylamang.
