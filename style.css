@@ -10,3 +10,16 @@
 .donate-copy{max-width:700px}.donate-copy h2{font:800 29px Manrope;letter-spacing:-.8px;margin:9px 0}.donate-copy p{color:var(--muted);font-size:14px;line-height:1.75;margin-bottom:18px}.donate-copy small{display:block;color:var(--muted);font-size:11px;margin-top:12px}
 @media(max-width:800px){.donate-section{margin:20px;padding:30px 25px}}
 @media(max-width:520px){.donate-section{margin:15px;padding:25px 20px;align-items:flex-start;gap:17px}.donate-icon{width:54px;height:54px;flex-basis:54px;border-radius:16px;font-size:27px}.donate-copy h2{font-size:23px}.donate-copy p{font-size:13px}}
+
+/* Donation amount selector */
+.donate-amounts{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 14px}
+.donate-amount{border:1px solid #d8e4f8;background:#fff;color:#31517f;border-radius:10px;padding:10px 14px;font-size:12px;font-weight:800;cursor:pointer;transition:.18s}
+.donate-amount:hover,.donate-amount.selected{border-color:var(--blue);background:#eaf1ff;color:var(--blue)}
+.donate-custom-label{display:block;color:#52627c;font-size:12px;font-weight:700;margin:8px 0}
+.donate-custom-input{width:min(100%,310px);border:1px solid #d8e4f8;border-radius:10px;padding:12px 13px;font:600 14px 'DM Sans',sans-serif;color:var(--ink);outline:none}
+.donate-custom-input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #2563eb18}
+.donate-selected{font-size:13px;color:var(--muted);margin:13px 0}
+.donate-selected strong{color:var(--ink)}
+.donate-pay-button{opacity:.58;cursor:not-allowed;box-shadow:none}
+.donate-pay-button:hover{transform:none;background:var(--blue)}
+.donate-status{max-width:520px;line-height:1.6}
