@@ -64,8 +64,8 @@
         <label class="donate-custom-label" for="customDonation">Yoki boshqa miqdor (so‘m)</label>
         <input class="donate-custom-input" id="customDonation" type="number" min="1000" max="10000000" step="1000" inputmode="numeric" placeholder="Masalan, 15 000">
         <div class="donate-selected">Tanlangan summa: <strong id="donateSelected">5 000 so‘m</strong></div>
-        <button class="btn btn-primary donate-pay-button" type="button" disabled aria-disabled="true">CLICK / Uzcard orqali to‘lash — tez orada</button>
-        <small class="donate-status">To‘lov provayderi bilan rasmiy ulanish yakunlangach, avtomatik to‘lov faollashadi. Hozircha pul yechilmaydi.</small>
+        <a class="btn btn-primary donate-pay-button" id="donateTelegramBtn" href="https://t.me/Saidislombek_Olmosov" target="_blank" rel="noopener noreferrer">💬 Telegram orqali donat qilish</a>
+        <small class="donate-status">Tugma Telegram profilingizga olib boradi. Tanlangan summa xabar matniga qo‘shiladi; to‘lovni siz bilan kelishib amalga oshirish mumkin.</small>
       </div>
     </section>
 
@@ -80,6 +80,7 @@
       const amountButtons = Array.from(document.querySelectorAll(".donate-amount"));
       const customInput = document.getElementById("customDonation");
       const selectedLabel = document.getElementById("donateSelected");
+      const telegramDonateButton = document.getElementById("donateTelegramBtn");
       let selectedAmount = 5000;
       const formatAmount = value => new Intl.NumberFormat("uz-UZ").format(value) + " so‘m";
       function setAmount(value, source){
@@ -87,6 +88,8 @@
         selectedLabel.textContent = formatAmount(value);
         amountButtons.forEach(button => button.classList.toggle("selected", source === button));
         if(source !== customInput) customInput.value = "";
+        const message = "Assalomu alaykum! NT QUIZ loyihasiga " + formatAmount(value) + " donat qilmoqchiman. To‘lov ma’lumotlarini yuboring.";
+        telegramDonateButton.href = "https://t.me/Saidislombek_Olmosov?text=" + encodeURIComponent(message);
       }
       amountButtons.forEach(button => button.addEventListener("click", () => {
         setAmount(Number(button.dataset.amount), button);
