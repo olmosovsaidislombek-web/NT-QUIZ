@@ -94,6 +94,13 @@
       amountButtons.forEach(button => button.addEventListener("click", () => {
         setAmount(Number(button.dataset.amount), button);
       }));
+      telegramDonateButton.addEventListener("click", function(event){
+        const tg = window.Telegram && window.Telegram.WebApp;
+        if (tg && typeof tg.openTelegramLink === "function") {
+          event.preventDefault();
+          tg.openTelegramLink(telegramDonateButton.href);
+        }
+      });
       customInput.addEventListener("input", () => {
         const value = Number(customInput.value);
         if(Number.isInteger(value) && value >= 1000 && value <= 10000000){
