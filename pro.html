@@ -68,8 +68,17 @@
     </section>
     <p class="notice"><strong>Eslatma:</strong> PRO obunasi narxi 1 yil uchun 49 900 so‘m etib belgilandi. Obuna va to‘lovlar hali ishga tushmagan; bu hozircha narx ko‘rsatilgan tanishtiruv sahifasi. To‘lov tizimi xavfsiz server va to‘lov provayderi ulangandan keyin faollashtiriladi. Xaridni ota-ona yoki vasiy bilan birga amalga oshiring.</p>
   </main>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script>
-    // Telegram contact is the manual channel for PRO questions and subscription requests.
+    // Open the administrator chat correctly inside Telegram Mini Apps and in normal browsers.
+    const notifyBtn = document.getElementById("notifyBtn");
+    notifyBtn.addEventListener("click", function(event){
+      const tg = window.Telegram && window.Telegram.WebApp;
+      if (tg && typeof tg.openTelegramLink === "function") {
+        event.preventDefault();
+        tg.openTelegramLink(notifyBtn.href);
+      }
+    });
   </script>
 </body>
 </html>
