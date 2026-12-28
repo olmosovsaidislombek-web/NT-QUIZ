@@ -29,11 +29,16 @@
     <section class="auth-card">
       <span class="eyebrow">NT QUIZ ACCOUNT</span>
       <h1>Telegram orqali davom eting</h1>
-      <p>Ro‘yxatdan o‘tish uchun Telegram akkauntingizni tasdiqlang. Ism va foydalanuvchi nomi Telegram’dan olinadi.</p>
+      <p>Ro‘yxatdan o‘tish uchun Telegram akkauntingizni tasdiqlash uchun botdan 4 xonali kod oling. Kod 5 daqiqa amal qiladi.</p>
       <div class="telegram-symbol" aria-hidden="true">✈️</div>
-      <button class="btn btn-primary full-width" id="telegramLoginBtn" type="button">Telegram orqali ro‘yxatdan o‘tish</button>
+      <button class="btn btn-primary full-width" id="telegramLoginBtn" type="button">📩 Telegramdan kod olish</button>
+      <div id="codePanel" hidden>
+        <label for="telegramCode">Bot yuborgan 4 xonali kod</label>
+        <input id="telegramCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]{4}" placeholder="0000" style="width:100%;margin:10px 0;padding:14px;border:1px solid var(--line);border-radius:10px;font-size:22px;letter-spacing:8px;text-align:center">
+        <button class="btn btn-primary full-width" id="verifyCodeBtn" type="button">Kodni tasdiqlash</button>
+      </div>
       <div class="auth-status" id="status" role="status" aria-live="polite">Telegram Mini App ichida ochilganini tekshiryapmiz…</div>
-      <p class="auth-note subtle">Xavfsizlik: Telegram ma’lumotlari serverda imzo tekshirilgandan keyingina qabul qilinadi. Bot tokeni hech qachon bu sahifaga yozilmaydi.</p>
+      <p class="auth-note subtle">Xavfsizlik: kod 5 daqiqada eskiradi, 5 martadan ortiq xato kiritib bo‘lmaydi. Bot tokeni saytga yuborilmaydi.</p>
       <a class="btn full-width" style="display:block;text-align:center;margin-top:12px" href="index.html">Bosh sahifaga qaytish</a>
     </section>
   </main>
