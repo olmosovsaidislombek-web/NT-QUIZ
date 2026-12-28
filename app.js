@@ -31,15 +31,23 @@ function bindQuizControls(){$("closeQuiz").addEventListener("click",closeModal);
 $("closeQuiz").addEventListener("click",closeModal);
 $("proCategoryGrid").addEventListener("click",e=>{const card=e.target.closest("[data-category]");if(card)startQuiz(card.dataset.category)});
 async function loadProAccess(){
- const banner=$(".pro-banner"), section=$("proTestsSection"), tg=window.Telegram?.WebApp;
- if(!tg?.initData)return;
+ const banner=document.querySelector(".pro-banner");
+ const section=$("proTestsSection");
+ const tg=window.Telegram?.WebApp;
+ if(!banner||!section){console.error("PRO section markup missing");return;}
+ if(tg&&typeof tg.ready==="function")tg.ready();
+ const initData=tg?.initData;
+ if(!initData){console.info("NT QUIZ: Telegram initData is unavailable; PRO section remains hidden.");return;}
  try{
-  const response=await fetch("https://kuzdabpjjqortwwovmgq.supabase.co/functions/v1/telegram-auth",{method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_M5a4uEAeDvgbd-sw47AnJw_QPYAS2Kw"},body:JSON.stringify({action:"get_subscription",initData:tg.initData})});
+  const response=await fetch("https://kuzdabpjjqortwwovmgq.supabase.co/functions/v1/telegram-auth",{method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_M5a4uEAeDvgbd-sw47AnJw_QPYAS2Kw"},body:JSON.stringify({action:"get_subscription",initData})});
   const result=await response.json();
   if(!response.ok||!result.ok)throw new Error(result.error||"PRO holatini tekshirib bo‘lmadi");
-  const active=!!(result.subscription&&result.subscription.status==="active"&&new Date(result.subscription.expires_at).getTime()>Date.now());
-  if(active){section.classList.remove("hidden");banner.classList.add("hidden");}
- }catch(error){console.warn("NT QUIZ PRO access check failed:",error.message);}
+  const expiresAt=result.subscription?.expires_at?new Date(result.subscription.expires_at).getTime():0;
+  const active=result.subscription?.status==="active"&&expiresAt>Date.now();
+  section.classList.toggle("hidden",!active);
+  banner.classList.toggle("hidden",active);
+  console.info("NT QUIZ PRO access:",active?"active":"inactive");
+ }catch(error){console.error("NT QUIZ PRO access check failed:",error.message);}
 }
 loadProAccess();
 $("profileBtn").addEventListener("click",()=>{window.location.href="profile.html"});
