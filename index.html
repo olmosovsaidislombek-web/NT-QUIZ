@@ -15,6 +15,7 @@
     <nav class="nav-links"><a href="#tests" data-i18n="navTests">Testlar</a><a href="#leaderboard" data-i18n="navRank">Reyting</a><a href="#pro">PRO</a><a href="#donate">Donat</a></nav>
     <div class="top-actions">
       <select id="language" aria-label="Language"><option value="uz">UZ</option><option value="en">EN</option><option value="ru">RU</option></select>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Qora rejimga o‘tish" title="Qora/oq rejim">🌙</button>
       <button class="avatar" id="profileBtn" aria-label="Profil">👤</button>
     </div>
   </header>
@@ -112,6 +113,22 @@
           amountButtons.forEach(button => button.classList.remove("selected"));
         }
       });
+    })();
+  </script>
+  <script>
+    (function(){
+      const key = 'ntquiz-theme';
+      const button = document.getElementById('themeToggle');
+      function applyTheme(theme){
+        document.documentElement.dataset.theme = theme;
+        button.textContent = theme === 'dark' ? '☀️' : '🌙';
+        button.setAttribute('aria-label', theme === 'dark' ? 'Oq rejimga o‘tish' : 'Qora rejimga o‘tish');
+        try { localStorage.setItem(key, theme); } catch(e) {}
+      }
+      let saved = 'light';
+      try { saved = localStorage.getItem(key) || 'light'; } catch(e) {}
+      applyTheme(saved === 'dark' ? 'dark' : 'light');
+      button.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
     })();
   </script>
   <script src="app.js"></script>
