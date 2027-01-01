@@ -24,6 +24,15 @@
     .plan button{width:100%}
     .soon{display:inline-block;padding:6px 10px;border-radius:20px;background:#eef4ff;color:var(--blue);font-size:11px;font-weight:800}
     .notice{max-width:760px;margin:22px auto 0;padding:16px 18px;background:#f7f9fd;border:1px solid var(--line);border-radius:14px;color:var(--muted);font-size:12px;line-height:1.7}
+    .promo-box{max-width:760px;margin:22px auto 0;padding:20px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow)}
+    .promo-box label{display:block;font-weight:800;margin-bottom:9px}
+    .promo-row{display:flex;gap:10px}
+    .promo-row input{min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;padding:13px 14px;font:inherit;text-transform:uppercase}
+    .promo-row button{border:0;border-radius:10px;padding:0 18px;background:var(--blue);color:#fff;font-weight:800;cursor:pointer}
+    .promo-message{min-height:20px;margin:10px 0 0;font-size:13px;color:var(--muted)}
+    .promo-message.success{color:#15966b;font-weight:700}
+    .price-old{text-decoration:line-through;color:var(--muted);font-size:18px;font-weight:600;margin-right:8px}
+    @media(max-width:480px){.promo-row{flex-direction:column}.promo-row button{padding:13px}}
     .back{display:inline-block;color:var(--blue);font-weight:700;font-size:13px;margin-bottom:25px}
     @media(max-width:650px){.plans{grid-template-columns:1fr}.pro-page{padding-top:35px}}
   </style>
@@ -55,8 +64,8 @@
       <article class="plan featured">
         <span class="soon">YANGI IMKONIYATLAR</span>
         <h2>NT QUIZ PRO</h2>
-        <div class="price">49 900 so‘m</div>
-        <div class="muted">1 yil uchun · yillik obuna</div>
+        <div class="price" id="proPrice">49 900 so‘m</div>
+        <div class="muted" id="proPriceNote">1 yil uchun · yillik obuna</div>
         <ul>
           <li>Maxsus PRO testlar</li>
           <li>Batafsil natijalar va statistika</li>
@@ -65,6 +74,14 @@
         </ul>
         <a class="btn btn-primary" id="notifyBtn" href="https://t.me/Saidislombek_Olmosov?text=Assalomu%20alaykum!%20NT%20QUIZ%20PRO%20yillik%20obunasi%20(49%20900%20so%E2%80%98m)%20haqida%20ma%E2%80%99lumot%20olmoqchiman." target="_blank" rel="noopener noreferrer">💬 Telegram orqali PRO obunasini so‘rash</a>
       </article>
+    </section>
+    <section class="promo-box" aria-label="Promokod">
+      <label for="promoCode">🎁 Promokod</label>
+      <div class="promo-row">
+        <input id="promoCode" type="text" autocomplete="off" placeholder="Promokodni kiriting">
+        <button id="applyPromo" type="button">Qo‘llash</button>
+      </div>
+      <p class="promo-message" id="promoMessage" aria-live="polite">Yangiyil25 promokodi 25% chegirma beradi.</p>
     </section>
     <p class="notice" id="subscriptionStatus"><strong>Obuna holati:</strong> Telegram akkauntingiz orqali tekshirilmoqda…</p>
   </main>
@@ -80,6 +97,39 @@
       }
     });
   
+    const promoInput=document.getElementById("promoCode");
+    const promoButton=document.getElementById("applyPromo");
+    const promoMessage=document.getElementById("promoMessage");
+    const proPrice=document.getElementById("proPrice");
+    const proPriceNote=document.getElementById("proPriceNote");
+    const notifyBtn=document.getElementById("notifyBtn");
+    const regularPrice=49900;
+    let promoApplied=false;
+    function updateProRequest(){
+      const price=promoApplied?37425:regularPrice;
+      const priceText=new Intl.NumberFormat("uz-UZ").format(price)+" so‘m";
+      proPrice.innerHTML=promoApplied?'<span class="price-old">49 900 so‘m</span>'+priceText:priceText;
+      proPriceNote.textContent=promoApplied?"Yangiyil25 · 25% chegirma · 1 yil uchun":"1 yil uchun · yillik obuna";
+      const message=promoApplied
+        ?"Assalomu alaykum! NT QUIZ PRO yillik obunasini Yangiyil25 promokodi bilan 25% chegirmada ("+priceText+") olmoqchiman."
+        :"Assalomu alaykum! NT QUIZ PRO yillik obunasi (49 900 so‘m) haqida ma’lumot olmoqchiman.";
+      notifyBtn.href="https://t.me/Saidislombek_Olmosov?text="+encodeURIComponent(message);
+    }
+    promoButton.addEventListener("click",()=>{
+      if(promoInput.value.trim().toUpperCase()==="YANGIYIL25"){
+        promoApplied=true;
+        promoMessage.textContent="🎉 Promokod qabul qilindi! 25% chegirma: 49 900 so‘m → 37 425 so‘m.";
+        promoMessage.classList.add("success");
+      }else{
+        promoApplied=false;
+        promoMessage.textContent="Promokod noto‘g‘ri yoki muddati tugagan.";
+        promoMessage.classList.remove("success");
+      }
+      updateProRequest();
+    });
+    promoInput.addEventListener("keydown",event=>{if(event.key==="Enter")promoButton.click()});
+    updateProRequest();
+
     (async function loadSubscription(){
       const status=document.getElementById("subscriptionStatus");
       if(!window.Telegram?.WebApp?.initData){
