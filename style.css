@@ -50,3 +50,8 @@ html[data-theme="dark"] .leader-avatar,html[data-theme="dark"] .avatar{backgroun
 html[data-theme="dark"] .modal-close{background:#263247;color:#fff}
 html[data-theme="dark"] .quiz-option.correct{background:#123529;border-color:#21865f}html[data-theme="dark"] .quiz-option.wrong{background:#3a2025;border-color:#a64d59}
 html[data-theme="dark"] .donate-status{color:#aab6c9}
+
+/* Difficulty selector */
+.difficulty-label{display:block;margin-top:18px;margin-bottom:7px;color:var(--muted);font-size:12px;font-weight:700}
+.difficulty-select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+html[data-theme="dark"] .difficulty-select{background:#151f30;color:var(--ink);border-color:#2b3a52}
