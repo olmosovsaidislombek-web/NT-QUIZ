@@ -85,7 +85,7 @@
 
   <footer><a class="brand" href="#"><span class="brand-mark">N</span><span>NT <b>QUIZ</b></span></a><span data-i18n="footerText">Bilim sari birga!</span><small>© <span id="year"></span> NT QUIZ</small></footer>
 
-  <div class="modal hidden" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizTitle"><div class="modal-panel"><button class="modal-close" id="closeQuiz" aria-label="Close">×</button><div class="eyebrow" id="quizCategory">NT QUIZ</div><label class="difficulty-label" for="difficultySelect">Qiyinlik darajasi</label><select id="difficultySelect" class="difficulty-select"><option value="0">Oson</option><option value="1">Boshlang‘ich</option><option value="2" selected>O‘rta</option><option value="3">Murakkab</option><option value="4">Qiyin</option><option value="5">Ekspert</option></select><div class="quiz-meta"><span id="questionCount">1 / 3</span><span id="scoreLabel">0 XP</span></div><div class="quiz-progress"><i id="quizProgress"></i></div><h2 id="quizTitle">Savol</h2><div class="quiz-options" id="quizOptions"></div><p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p><button class="btn btn-primary full-width" id="nextQuestion" disabled data-i18n="next">Keyingi savol →</button></div></div>
+  <div class="modal hidden" id="quizModal" role="dialog" aria-modal="true" aria-labelledby="quizTitle"><div class="modal-panel"><button class="modal-close" id="closeQuiz" aria-label="Close">×</button><div class="eyebrow" id="quizCategory">NT QUIZ</div><div id="difficultyScreen"><div class="mini-icon">🎚️</div><h2>Test darajasini tanlang</h2><p class="quiz-feedback">Savollar boshlanishidan oldin o‘zingizga mos qiyinlik darajasini belgilang.</p><label class="difficulty-label" for="difficultySelect">Qiyinlik darajasi</label><select id="difficultySelect" class="difficulty-select"><option value="0">Oson</option><option value="1">Boshlang‘ich</option><option value="2" selected>O‘rta</option><option value="3">Murakkab</option><option value="4">Qiyin</option><option value="5">Ekspert</option></select><button class="btn btn-primary full-width" id="startQuizButton" style="margin-top:18px">Testni boshlash →</button></div><div id="quizPlayScreen" class="hidden"><div class="quiz-meta"><span id="questionCount">1 / 3</span><span id="scoreLabel">0 XP</span></div><div class="quiz-progress"><i id="quizProgress"></i></div><h2 id="quizTitle">Savol</h2><div class="quiz-options" id="quizOptions"></div><p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p><button class="btn btn-primary full-width" id="nextQuestion" disabled data-i18n="next">Keyingi savol →</button></div></div></div>
   <div class="toast hidden" id="toast" role="status"></div>
   <script>
     (function(){
@@ -142,6 +142,6 @@
       button.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
     })();
   </script>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
