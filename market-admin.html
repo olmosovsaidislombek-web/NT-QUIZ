@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101a35"><title>NT QUIZ — Admin MARKET</title><link rel="stylesheet" href="style.css?v=6">
+<style>
+.admin{max-width:1100px;margin:auto;padding:38px 22px 80px}.admin-hero{padding:28px;border-radius:20px;background:linear-gradient(120deg,#111d42,#2858ca);color:#fff;margin-bottom:22px}.admin-hero h1{font:800 34px Manrope;margin:8px 0}.admin-hero p{color:#dce7ff;margin:0}.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;box-shadow:var(--shadow)}.panel h2{font:800 21px Manrope;margin:0 0 16px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:800;color:var(--muted)}.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);font:inherit}.field textarea{min-height:85px;resize:vertical}.check{display:flex;align-items:center;gap:9px;font-size:13px}.admin-btn{border:0;border-radius:11px;padding:12px 17px;background:#2563eb;color:#fff;font-weight:800;cursor:pointer}.admin-btn.secondary{background:#edf3ff;color:#2055c7}.admin-btn:disabled{opacity:.5;cursor:not-allowed}.status{font-size:13px;color:var(--muted);margin:12px 0}.results{display:grid;gap:10px;margin-top:14px}.video{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:12px;border:1px solid var(--line);border-radius:13px;align-items:center}.video img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}.video h3{font-size:14px;margin:0 0 5px}.video p{font-size:11px;color:var(--muted);margin:0 0 9px}.video-actions{display:flex;gap:8px;flex-wrap:wrap}.course-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border-bottom:1px solid var(--line)}.course-row:last-child{border-bottom:0}.course-row b{font-size:13px}.pill{font-size:10px;color:#2563eb;background:#edf3ff;border-radius:20px;padding:5px 8px}.hidden{display:none!important}
+@media(max-width:650px){.formgrid{grid-template-columns:1fr}.video{grid-template-columns:105px 1fr}.admin{padding:25px 14px 60px}.panel{padding:16px}}
+</style></head><body>
+<header class="topbar"><a class="brand" href="index.html"><span class="brand-mark">N</span><span>NT <b>QUIZ</b></span></a><a href="market.html">← MARKET</a></header>
+<main class="admin"><section class="admin-hero"><span class="eyebrow">ADMIN CONTROL CENTER</span><h1>🛠 MARKET boshqaruvi</h1><p>YouTube’dan dars qidiring, kurs tuzing va MARKET’da e’lon qiling.</p></section>
+<div id="gate" class="panel"><h2>🔐 Admin tekshiruvi</h2><p class="status" id="gateStatus">Telegram orqali ochilgan sessiya tekshirilmoqda...</p></div>
+<div id="workspace" class="hidden">
+<section class="panel"><h2>1. Yangi kurs yaratish</h2><div class="formgrid">
+<div class="field full"><label>Kurs nomi</label><input id="courseTitle" maxlength="140" placeholder="Masalan: Python dasturlash — 0 dan"></div>
+<div class="field full"><label>Tavsif</label><textarea id="courseDescription" placeholder="Kurs haqida qisqacha..."></textarea></div>
+<div class="field"><label>Fan</label><input id="courseSubject" placeholder="Informatika"></div>
+<div class="field"><label>Yo‘nalish</label><input id="courseDirection" placeholder="Dasturlash"></div>
+<div class="field"><label>COIN narxi</label><input id="coursePrice" type="number" min="0" value="100"></div>
+<div class="field"><label>Chegirma (%)</label><input id="courseDiscount" type="number" min="0" max="100" value="0"></div>
+<div class="field"><label>Chegirma tugash sanasi (ixtiyoriy)</label><input id="discountUntil" type="datetime-local"></div>
+<div class="field"><label class="check"><input id="coursePro" type="checkbox"> 👑 Faqat PRO foydalanuvchilari</label></div>
+<div class="field full"><button class="admin-btn" id="createCourse">Kursni yaratish</button><p class="status" id="createStatus"></p></div>
+</div></section>
+<section class="panel"><h2>2. Kursni tanlash va YouTube’dan dars qo‘shish</h2><div class="field"><label>Qaysi kursga video qo‘shamiz?</label><select id="courseSelect"><option value="">Avval kurs yarating yoki ro‘yxatdan tanlang</option></select></div>
+<div class="formgrid" style="margin-top:15px"><div class="field"><label>YouTube’da qidirish</label><input id="youtubeQuery" placeholder="Python darslari o‘zbek tilida"></div><div class="field" style="align-content:end"><button class="admin-btn" id="searchYoutube">🔎 YouTube’dan qidirish</button></div></div>
+<p class="status" id="searchStatus">Qidiruv YouTube Data API orqali amalga oshadi.</p><div id="videoResults" class="results"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="admin-btn secondary" id="refreshCourses">Kurslarni yangilash</button><button class="admin-btn" id="publishCourse">🚀 Kursni e’lon qilish</button></div><p class="status" id="publishStatus"></p></section>
+<section class="panel"><h2>3. Test uchun COIN mukofoti</h2><p class="status">Har bir yakunlangan test uchun beriladigan COIN miqdori. 0 bo‘lsa mukofot berilmaydi.</p><div style="display:flex;gap:10px;max-width:420px"><input id="coinReward" type="number" min="0" max="1000" value="0" style="flex:1;min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px"><button class="admin-btn" id="saveReward">Saqlash</button></div><p class="status" id="rewardStatus"></p></section>
+<section class="panel"><h2>4. Kurslar ro‘yxati</h2><div id="courseList" class="status">Yuklanmoqda...</div></section>
+</div></main>
+<script src="https://telegram.org/js/telegram-web-app.js?65"></script><script>
+(()=>{
+const API="https://kuzdabpjjqortwwovmgq.supabase.co/functions/v1/market-api",tg=window.Telegram?.WebApp,initData=tg?.initData||"";
+if(tg){tg.ready();tg.expand();}
+const $=id=>document.getElementById(id);
+let courses=[];
+async function call(action,extra={}){const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_M5a4uEAeDvgbd-sw47AnJw_QPYAS2Kw"},body:JSON.stringify({action,initData,...extra})});const d=await r.json();if(!r.ok||d.ok===false)throw new Error(d.error||"So‘rov bajarilmadi.");return d;}
+function status(id,msg){$(id).textContent=msg;}
+function selectedCourse(){return $("courseSelect").value;}
+function renderCourses(){
+$("courseSelect").innerHTML='<option value="">Kursni tanlang...</option>'+courses.map(c=>'<option value="'+c.id+'">'+escapeText(c.title)+' '+(c.is_published?'(e’lon qilingan)':'(qoralama)')+'</option>').join("");
+$("courseList").innerHTML=courses.length?courses.map(c=>'<div class="course-row"><div><b>'+escapeText(c.title)+'</b><div class="status">'+c.coin_price+' COIN · '+(c.is_pro?'PRO':'Oddiy')+' · '+(c.is_published?'E’lon qilingan':'Qoralama')+'</div></div><span class="pill">'+escapeText(c.subject||c.direction||'Kurs')+'</span></div>').join(""):"Hali kurs yo‘q.";
+}
+function escapeText(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function loadCourses(){const d=await call("admin_courses");courses=d.courses||[];renderCourses();}
+async function boot(){
+if(!initData){status("gateStatus","Admin panelini Telegram bot ichidagi NT QUIZ Mini App orqali oching.");return;}
+try{const d=await call("status");if(!d.is_admin){status("gateStatus","⛔ Bu Telegram akkauntga admin ruxsati berilmagan.");return;}
+$("gate").classList.add("hidden");$("workspace").classList.remove("hidden");await loadCourses();}
+catch(e){status("gateStatus",e.message);}
+}
+$("createCourse").onclick=async()=>{
+try{const title=$("courseTitle").value.trim();if(!title)throw new Error("Kurs nomini kiriting.");
+const dt=$("discountUntil").value?new Date($("discountUntil").value).toISOString():null;
+const d=await call("create_course",{title,description:$("courseDescription").value,subject:$("courseSubject").value,direction:$("courseDirection").value,coin_price:Number($("coursePrice").value),discount_percent:Number($("courseDiscount").value),discount_until:dt,is_pro:$("coursePro").checked});
+status("createStatus","✅ Kurs yaratildi. Endi unga YouTube video darslarini qo‘shing.");await loadCourses();$("courseSelect").value=d.course.id;
+}catch(e){status("createStatus","⚠️ "+e.message);}
+};
+$("searchYoutube").onclick=async()=>{
+try{const q=$("youtubeQuery").value.trim();if(!q)throw new Error("Qidiruv so‘zini kiriting.");
+status("searchStatus","YouTube’dan qidirilmoqda...");$("videoResults").innerHTML="";
+const d=await call("search_youtube",{query:q});
+if(!d.items.length){status("searchStatus","Mos video topilmadi.");return;}
+status("searchStatus",d.items.length+" ta video topildi. Kursga qo‘shish uchun tugmani bosing.");
+for(const v of d.items){const card=document.createElement("article");card.className="video";
+const img=document.createElement("img");img.src=v.thumbnail;img.alt="";const box=document.createElement("div"),h=document.createElement("h3"),p=document.createElement("p"),actions=document.createElement("div"),btn=document.createElement("button");
+h.textContent=v.title;p.textContent=v.channel+" · "+v.duration;actions.className="video-actions";btn.className="admin-btn";btn.textContent="＋ Kursga qo‘shish";
+btn.onclick=async()=>{try{if(!selectedCourse())throw new Error("Avval kursni tanlang.");await call("add_lesson",{course_id:selectedCourse(),video_id:v.video_id,title:v.title});btn.textContent="✓ Qo‘shildi";btn.disabled=true;}catch(e){status("searchStatus",e.message);}};
+actions.append(btn);box.append(h,p,actions);card.append(img,box);$("videoResults").append(card);}
+}catch(e){status("searchStatus","⚠️ "+e.message);}
+};
+$("refreshCourses").onclick=()=>loadCourses().catch(e=>status("publishStatus",e.message));
+$("publishCourse").onclick=async()=>{try{if(!selectedCourse())throw new Error("Kursni tanlang.");await call("publish_course",{course_id:selectedCourse()});status("publishStatus","🚀 Kurs MARKET’da e’lon qilindi!");await loadCourses();}catch(e){status("publishStatus","⚠️ "+e.message);}};
+$("saveReward").onclick=async()=>{try{const d=await call("set_coin_reward",{amount:Number($("coinReward").value)});status("rewardStatus","✅ Har test uchun "+d.coins_per_test+" COIN belgilandi.");}catch(e){status("rewardStatus","⚠️ "+e.message);}};
+boot();
+})();
+</script></body></html>
